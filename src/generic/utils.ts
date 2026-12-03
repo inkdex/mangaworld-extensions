@@ -4,8 +4,7 @@
 import { ContentRating } from "@paperback/types";
 
 import type { MangaWorldGeneric } from "./main";
-import type { OptionItem } from "./models";
-import { parseFilterOptions } from "./scraper";
+import { type OptionItem } from "./models";
 
 export class Tags {
   public excludedTags = (tags: string[], exc: string[]): boolean => {
@@ -124,16 +123,16 @@ export class FilterPreferences {
       this.setYearFilter(JSON.parse(year) as OptionItem[]);
     } else {
       const $ = await source.requestManager.parseFilters(source);
-      const genres = parseFilterOptions($, "genre");
-      const orders = parseFilterOptions($, "sort");
+      const genres = source.parser.parseFilterOptions($, "genre");
+      const orders = source.parser.parseFilterOptions($, "sort");
       if (genres.length === 0 || orders.length === 0) {
         throw new Error("Filtri non trovati nella pagina /archive");
       }
       this.setGenreFilter(genres);
-      this.setMangaTypeFilter(parseFilterOptions($, "type"));
-      this.setStatusFilter(parseFilterOptions($, "status"));
+      this.setMangaTypeFilter(source.parser.parseFilterOptions($, "type"));
+      this.setStatusFilter(source.parser.parseFilterOptions($, "status"));
       this.setOrderFilter(orders);
-      this.setYearFilter(parseFilterOptions($, "year"));
+      this.setYearFilter(source.parser.parseFilterOptions($, "year"));
       Application.setState(String(new Date().valueOf() / 1000), FILTER_FETCH_KEY);
     }
   }

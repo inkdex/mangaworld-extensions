@@ -29,7 +29,6 @@ import { Forms } from "./forms/settings";
 import type { MangaMetadata, SearchMetadata } from "./models";
 import { MainInterceptor, Requests } from "./network";
 import { Parsers } from "./parsers";
-import { parseArchive, parseChapterList, parseMangaPage, parseReaderPages } from "./scraper";
 import { FilterPreferences, Tags, Type } from "./utils";
 
 export const filter = new FilterPreferences();
@@ -116,25 +115,35 @@ export abstract class MangaWorldGeneric
       this,
     );
     const $ = await this.requestManager.fetchHTML(url);
-    return this.parser.parseSearchResults(excluded, this, metadata, parseArchive($, this.base_url));
+    return this.parser.parseSearchResults(
+      excluded,
+      this,
+      metadata,
+      this.parser.parseArchive($, this.base_url),
+    );
   }
 
   async getMangaDetails(mangaId: string): Promise<SourceManga> {
     const shareUrl = `${this.base_url}/manga/${mangaId}`;
     const $ = await this.requestManager.fetchHTML(shareUrl);
-    return this.parser.parseMangaDetails(parseMangaPage($, this.base_url), mangaId, shareUrl, this);
+    return this.parser.parseMangaDetails(
+      this.parser.parseMangaPage($, this.base_url),
+      mangaId,
+      shareUrl,
+      this,
+    );
   }
 
   async getChapters(sourceManga: SourceManga): Promise<Chapter[]> {
     const $ = await this.requestManager.fetchHTML(`${this.base_url}/manga/${sourceManga.mangaId}`);
-    return this.parser.parseChapters(parseChapterList($), sourceManga);
+    return this.parser.parseChapters(this.parser.parseChapterList($), sourceManga);
   }
 
   async getChapterDetails(chapter: Chapter): Promise<ChapterDetails> {
     const $ = await this.requestManager.fetchHTML(
       `${this.base_url}/manga/${chapter.sourceManga.mangaId}/read/${chapter.chapterId}?style=list`,
     );
-    return this.parser.parseChapterDetails(parseReaderPages($, this.base_url), chapter);
+    return this.parser.parseChapterDetails(this.parser.parseReaderPages($, this.base_url), chapter);
   }
 
   async getDiscoverSections(): Promise<DiscoverSection[]> {
