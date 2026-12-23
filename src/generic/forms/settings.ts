@@ -1,9 +1,11 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { ButtonRow, Form, NavigationRow, Section, SelectRow, ToggleRow } from "@paperback/types";
 
-import { filter, MangaWorldGeneric } from "../main";
+import type { MangaWorldGeneric } from "../main";
+import { filter } from "../main";
 
 export class Forms extends Form {
   manga_source: MangaWorldGeneric;

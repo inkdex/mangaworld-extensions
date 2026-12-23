@@ -1,11 +1,12 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
+import type { Form, AdvancedSearchForm } from "@paperback/types";
 import {
   BasicRateLimiter,
   ContentRating,
   DiscoverSectionType,
-  Form,
   type Chapter,
   type ChapterDetails,
   type ChapterProviding,
@@ -21,7 +22,6 @@ import {
   type SettingsFormProviding,
   type SortingOption,
   type SourceManga,
-  AdvancedSearchForm,
 } from "@paperback/types";
 
 import { MangaWorldAdvancedSearchForm } from "./forms/search";

@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+
+SPDX-License-Identifier: CC-BY-SA-4.0
+-->
+
 # MangaWorld Extensions
 
 Paperback extensions for websites which use the generic MangaWorld theme.
