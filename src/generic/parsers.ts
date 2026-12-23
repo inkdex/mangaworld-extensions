@@ -1,5 +1,6 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {
   ContentRating,
@@ -15,7 +16,8 @@ import {
 } from "@paperback/types";
 import type { CheerioAPI } from "cheerio";
 
-import { filter, MangaWorldGeneric, tags, types } from "./main";
+import type { MangaWorldGeneric } from "./main";
+import { filter, tags, types } from "./main";
 import {
   MONTHS,
   type ChapterRow,
