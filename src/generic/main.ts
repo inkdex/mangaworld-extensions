@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import type { Form, AdvancedSearchForm } from "@paperback/types";
 import {
   BasicRateLimiter,
   ContentRating,
   DiscoverSectionType,
+  type Form,
   type Chapter,
   type ChapterDetails,
   type ChapterProviding,
@@ -22,6 +22,7 @@ import {
   type SettingsFormProviding,
   type SortingOption,
   type SourceManga,
+  type AdvancedSearchForm,
 } from "@paperback/types";
 
 import { MangaWorldAdvancedSearchForm } from "./forms/search";

@@ -4,8 +4,7 @@
 
 import { ButtonRow, Form, NavigationRow, Section, SelectRow, ToggleRow } from "@paperback/types";
 
-import type { MangaWorldGeneric } from "../main";
-import { filter } from "../main";
+import { filter, type MangaWorldGeneric } from "../main";
 
 export class Forms extends Form {
   manga_source: MangaWorldGeneric;

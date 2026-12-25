@@ -16,8 +16,7 @@ import {
 } from "@paperback/types";
 import type { CheerioAPI } from "cheerio";
 
-import type { MangaWorldGeneric } from "./main";
-import { filter, tags, types } from "./main";
+import { filter, type MangaWorldGeneric, tags, types } from "./main";
 import {
   MONTHS,
   type ChapterRow,
